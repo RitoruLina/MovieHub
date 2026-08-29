@@ -14,6 +14,9 @@ public class MovieByIdHandler implements HttpHandler {
 
     private static final String PATH_PREFIX = "/movies/";
 
+    private static final String METHOD_GET = "GET";
+    private static final String METHOD_DELETE = "DELETE";
+
     private final MovieStorage storage;
 
     public MovieByIdHandler(MovieStorage storage){
@@ -32,9 +35,9 @@ public class MovieByIdHandler implements HttpHandler {
             return;
         }
 
-        if (method.equalsIgnoreCase("GET")) {
+        if (METHOD_GET.equalsIgnoreCase(method)) {
             handleGet(exchange, id);
-        } else if (method.equalsIgnoreCase("DELETE")) {
+        } else if (METHOD_DELETE.equalsIgnoreCase(method)) {
             handleDelete(exchange, id);
         } else {
             HttpJsonResponder.sendEmpty(exchange, STATUS_METHOD_NOT_ALLOWED);

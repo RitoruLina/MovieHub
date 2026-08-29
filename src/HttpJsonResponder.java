@@ -5,9 +5,9 @@ import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 
 public class HttpJsonResponder {
-    public static final String CONTENT_TYPE_JSON = "application/json; charset=UTF-8";
+    static final String CONTENT_TYPE_JSON = "application/json; charset=UTF-8";
 
-    private static final int UNDEFINE_LENGTH = -1;
+    private static final int UNDEFINED_LENGTH = -1;
 
 
     public static void send(HttpExchange exchange, int statusCode, String jsonBody) throws IOException {
@@ -20,7 +20,7 @@ public class HttpJsonResponder {
     }
 
     public static void sendEmpty(HttpExchange exchange, int statusCode) throws IOException {
-        exchange.sendResponseHeaders(statusCode, UNDEFINE_LENGTH);
+        exchange.sendResponseHeaders(statusCode, UNDEFINED_LENGTH);
         exchange.close();
     }
 }

@@ -15,6 +15,11 @@ public class MovieCollectionHandler implements HttpHandler {
     private static final int STATUS_UNSUPPORTIVE_MEDIA_TYPE = 415;
     private static final int STATUS_UNPROCESSABLE_ENTITY = 422;
 
+    private static final String METHOD_GET = "GET";
+    private static final String METHOD_POST = "POST";
+
+    private static final String YEAR_PARAM = "year";
+
     private final MovieStorage storage;
 
     public MovieCollectionHandler(MovieStorage storage) {
@@ -25,9 +30,9 @@ public class MovieCollectionHandler implements HttpHandler {
     public void handle(HttpExchange exchange) throws IOException {
         String method = exchange.getRequestMethod();
 
-        if (method.equalsIgnoreCase("GET")) {
+        if (METHOD_GET.equalsIgnoreCase(method)) {
             handleGet(exchange);
-        } else if (method.equalsIgnoreCase("POST")) {
+        } else if (METHOD_POST.equalsIgnoreCase(method)) {
             handlePost(exchange);
         } else {
             HttpJsonResponder.sendEmpty(exchange, STATUS_METHOD_NOT_ALLOWED);
@@ -37,8 +42,8 @@ public class MovieCollectionHandler implements HttpHandler {
     private void handleGet(HttpExchange exchange) throws IOException {
         Map<String, String> queryParams = QueryParams.parse(exchange.getRequestURI().getRawQuery());
 
-        if (queryParams.containsKey("year")) {
-            handleGetFilteredByYear(exchange, queryParams.get("year"));
+        if (queryParams.containsKey(YEAR_PARAM)) {
+            handleGetFilteredByYear(exchange, queryParams.get(YEAR_PARAM));
             return;
         }
 
